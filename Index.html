@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Nuy & Erwin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8c6d53;
+            --dark: #2c2520;
+            --light: #faf8f5;
+            --accent: #d4b89c;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            text-align: center;
+        }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+        
+        /* Cover Overlay */
+        #cover {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(44, 37, 32, 0.75), rgba(44, 37, 32, 0.85)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80') center/cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+            transition: transform 0.8s ease-in-out;
+        }
+        #cover.hide { transform: translateY(-100%); }
+        .monogram {
+            width: 80px; height: 80px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem; margin-bottom: 15px;
+        }
+        .guest-box {
+            margin: 25px 0;
+            padding: 15px 30px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: #70553f; }
+
+        /* Main Sections */
+        section { padding: 60px 20px; max-width: 720px; margin: 0 auto; }
+        .section-title { font-size: 2.3rem; color: var(--primary); margin-bottom: 15px; }
+        .card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+        
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .time-box {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+        .time-box span { display: block; font-size: 1.5rem; font-weight: 600; }
+        .time-box small { font-size: 0.75rem; }
+
+        /* Couple */
+        .couple-name { font-size: 2rem; color: var(--primary); margin-top: 10px; }
+        .amp { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin: 15px 0; color: var(--accent); }
+
+        /* Form & Gift */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .wish-item {
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+        .wish-item strong { color: var(--primary); }
+        footer {
+            background: var(--dark);
+            color: #fff;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER UNDANGAN -->
+    <div id="cover">
+        <div class="monogram">N & E</div>
+        <p style="letter-spacing: 2px; font-size: 0.85rem;">THE WEDDING OF</p>
+        <h1 style="font-size: 3.2rem; margin: 5px 0;">Nuy & Erwin</h1>
+        <p>Minggu, 31 Januari 2027</p>
+        
+        <div class="guest-box">
+            <p style="font-size: 0.85rem;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h3 id="guest-name" style="font-size: 1.5rem; margin-top: 5px;">Tamu Undangan</h3>
+        </div>
+        
+        <button class="btn" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+
+    <!-- HEADER & COUNTDOWN -->
+    <section>
+        <p style="letter-spacing: 2px; color: var(--primary);">WE ARE GETTING MARRIED</p>
+        <h1 style="font-size: 3.5rem; color: var(--dark);">Nuy & Erwin</h1>
+        <p>Minggu, 31 Januari 2027</p>
+        
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Hari</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Menit</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Detik</small></div>
+        </div>
+    </section>
+
+    <!-- AYAT -->
+    <section style="background: #f2ece4; border-radius: 15px;">
+        <p style="font-style: italic; font-size: 0.95rem;">
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <p style="margin-top: 10px; font-weight: 600; color: var(--primary);">(QS. Ar-Rum: 21)</p>
+    </section>
+
+    <!-- PROFIL MEMPELAI -->
+    <section>
+        <p style="font-size: 0.9rem;">Tanpa mengurangi rasa hormat, dengan ini kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:</p>
+        
+        <div class="card">
+            <h2 class="couple-name">Nurliawati (Nuy)</h2>
+            <p style="font-size: 0.9rem; color: #666;">Putri pertama dari 4 bersaudara<br><strong>Bapak Carma & Ibu Ai Nani</strong></p>
+            
+            <div class="amp">&</div>
+            
+            <h2 class="couple-name">Agus Erwin (Erwin)</h2>
+            <p style="font-size: 0.9rem; color: #666;">Putra kedua dari 3 bersaudara<br><strong>Bapak Acu & Ibu Neng Ratna</strong></p>
+        </div>
+    </section>
+
+    <!-- WAKTU & LOKASI -->
+    <section>
+        <h2 class="section-title">Wedding Event</h2>
+        
+        <div class="card">
+            <h3>Akad Nikah</h3>
+            <p style="color: var(--primary); font-weight: 600; margin: 8px 0;">Minggu, 31 Januari 2027</p>
+            <p>Pukul 08.00 WIB – Selesai</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;"><strong>Kediaman Mempelai Wanita</strong><br>Kp. Mantricina RT 02 / RW 13</p>
+        </div>
+
+        <div class="card">
+            <h3>Resepsi</h3>
+            <p style="color: var(--primary); font-weight: 600; margin: 8px 0;">Minggu, 31 Januari 2027</p>
+            <p>Pukul 10.00 WIB – Selesai</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;"><strong>Kediaman Mempelai Wanita</strong><br>Kp. Mantricina RT 02 / RW 13</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kp.+Mantricina+RT+02+RW+13+Sukamantri+Paseh" target="_blank" class="btn">Buka Google Maps</a>
+        </div>
+    </section>
+
+    <!-- WEDDING GIFT -->
+    <section>
+        <h2 class="section-title">Wedding Gift</h2>
+        <p style="font-size: 0.9rem;">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado melalui:</p>
+        
+        <div class="card">
+            <h3 style="font-size: 1.5rem; color: #118eea;">DANA</h3>
+            <p id="dana-num" style="font-size: 1.3rem; font-weight: 600; letter-spacing: 1px; margin: 10px 0;">089668644303</p>
+            <button class="btn" onclick="copyNumber()">Salin Nomor DANA</button>
+        </div>
+    </section>
+
+    <!-- RSVP & UCAPAN -->
+    <section>
+        <h2 class="section-title">Ucapan & Konfirmasi</h2>
+        <div class="card">
+            <form onsubmit="addWish(event)">
+                <input type="text" id="sender" placeholder="Nama Anda" required>
+                <select id="attendance">
+                    <option value="Hadir">Bersedia Hadir</option>
+                    <option value="Tidak Hadir">Belum Bisa Hadir</option>
+                </select>
+                <textarea id="message" rows="3" placeholder="Tuliskan ucapan & doa untuk kedua mempelai..." required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Ucapan</button>
+            </form>
+
+            <div id="wish-list" style="margin-top: 25px;">
+                <div class="wish-item">
+                    <strong>Keluarga Besar</strong> <small>(Hadir)</small>
+                    <p style="font-size: 0.9rem;">Selamat menempuh hidup baru untuk Nuy & Erwin. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size: 0.9rem; max-width: 500px; margin: 0 auto 15px;">Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+        <h2 style="font-size: 2.2rem; color: var(--accent);">Nuy & Erwin</h2>
+    </footer>
+
+    <script>
+        // Ambil nama tamu dari URL (?untuk=NamaTamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guest = urlParams.get('untuk');
+        if (guest) {
+            document.getElementById('guest-name').innerText = guest;
+            document.getElementById('sender').value = guest;
+        }
+
+        // Buka Cover
+        function openInvitation() {
+            document.getElementById('cover').classList.add('hide');
+        }
+
+        // Hitung Mundur ke 31 Januari 2027 pukul 08:00 WIB
+        const targetDate = new Date("Jan 31, 2027 08:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff > 0) {
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // Salin Nomor DANA
+        function copyNumber() {
+            navigator.clipboard.writeText("089668644303");
+            alert("Nomor DANA 089668644303 berhasil disalin!");
+        }
+
+        // Tambah Ucapan
+        function addWish(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender').value;
+            const status = document.getElementById('attendance').value;
+            const msg = document.getElementById('message').value;
+            
+            const list = document.getElementById('wish-list');
+            const item = document.createElement('div');
+            item.className = 'wish-item';
+            item.innerHTML = `<strong>${name}</strong> <small>(${status})</small><p style="font-size: 0.9rem;">${msg}</p>`;
+            list.prepend(item);
+            
+            document.getElementById('message').value = '';
+        }
+    </script>
+</body>
+</html>
